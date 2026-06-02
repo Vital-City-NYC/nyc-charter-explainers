@@ -1,0 +1,195 @@
+<!-- Vital City — How the City Charter gets amended. Paste this whole block into a Ghost HTML card. -->
+<link rel="stylesheet" href="https://use.typekit.net/qqk2vto.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:'GascogneTS';
+  src:url('https://vitalcity-nyc.github.io/nyc-charter-explainers/fonts/GascogneTS-Light.ttf') format('truetype');
+  font-weight:200;font-style:normal;font-display:swap;
+}
+.vc-cr{
+  --vc-black:#050507; --vc-white:#fff; --vc-cloud:#dddddd;
+  --vc-chartreuse:#dde44c; --vc-orange:#ff7c53; --vc-periwinkle:#9b9fbc;
+  --vc-magenta:#e7466d; --vc-charcoal:#707175; --vc-indigo:#394882; --vc-cerulean:#217ebe;
+  --vc-chartreuse-20:#f7f8dd; --vc-orange-20:#fde5dd; --vc-magenta-20:#fadae2;
+  --sans:'halyard-text','Inter','Helvetica Neue',Arial,sans-serif;
+  --serif:'GascogneTS','Source Serif 4',Georgia,'Times New Roman',serif;
+  max-width:720px; margin:1.5em auto; background:var(--vc-white);
+  border:2px solid var(--vc-black); padding:34px 36px 26px;
+  font-family:var(--sans); color:var(--vc-black); line-height:1.4;
+  font-weight:300; -webkit-font-smoothing:antialiased; box-sizing:border-box;
+}
+.vc-cr *{box-sizing:border-box;margin:0;padding:0}
+.vc-cr [hidden]{display:none!important}
+.vc-cr .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vc-orange)}
+.vc-cr h1{font-size:30px;font-weight:900;line-height:1.11;margin:12px 0 12px;letter-spacing:-.01em}
+.vc-cr .dek{font-family:var(--serif);font-weight:200;font-size:17.5px;color:var(--vc-charcoal);line-height:1.5;max-width:60ch}
+.vc-cr .rule{height:3px;background:var(--vc-black);margin:20px 0 0}
+
+.vc-cr .teaser{font-size:13.5px;font-weight:300;color:var(--vc-charcoal);line-height:1.55;margin:16px 0 16px;max-width:60ch}
+.vc-cr .teaser b{font-weight:700;color:var(--vc-black)}
+.vc-cr .toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:2px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black);font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px}
+.vc-cr .toggle:hover{background:var(--vc-chartreuse-20)}
+.vc-cr .toggle .arw{color:var(--vc-orange);font-weight:900;font-size:14px;line-height:1}
+.vc-cr .more-toggle{margin-top:24px}
+
+.vc-cr .spine{display:flex;flex-direction:column;align-items:center;margin-top:26px}
+.vc-cr .arrow{color:var(--vc-charcoal);font-size:20px;line-height:1;margin:10px 0}
+.vc-cr .node{width:100%;border:2px solid var(--vc-black);padding:16px 20px;text-align:center}
+.vc-cr .node .kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vc-charcoal);margin-bottom:4px}
+.vc-cr .node .big{font-size:18px;font-weight:700}
+.vc-cr .start{background:var(--vc-black);color:var(--vc-white)}
+.vc-cr .start .kicker{color:var(--vc-chartreuse)}
+.vc-cr .decision{background:var(--vc-chartreuse-20);border-color:var(--vc-black)}
+.vc-cr .decision .q{font-size:19px;font-weight:800}
+
+.vc-cr .split{display:flex;gap:16px;width:100%}
+.vc-cr .col{flex:1;display:flex;flex-direction:column;align-items:center}
+.vc-cr .branchlbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;margin-bottom:8px}
+.vc-cr .lbl-no{background:var(--vc-cloud);color:var(--vc-black)}
+.vc-cr .lbl-yes{background:var(--vc-magenta);color:#fff}
+.vc-cr .outcome{width:100%;border:2px solid var(--vc-black);padding:16px 18px;height:100%}
+.vc-cr .outcome h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.vc-cr .outcome p{font-size:14px;font-weight:300;color:#2a2a2e;line-height:1.45}
+.vc-cr .outcome .meta{font-size:12.5px;color:var(--vc-charcoal);margin-top:8px;font-style:italic;font-family:var(--serif);font-weight:200}
+
+.vc-cr .routes{display:flex;gap:10px;margin-top:12px;width:100%}
+.vc-cr .route{flex:1;background:var(--vc-white);border:1.5px dashed var(--vc-charcoal);padding:10px 12px;font-size:13px;font-weight:300}
+.vc-cr .route b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--vc-orange);margin-bottom:3px}
+
+.vc-cr .commission{width:100%;border:2px solid var(--vc-black);border-top:8px solid var(--vc-cerulean);padding:22px 24px;background:#fff}
+.vc-cr .commission h2{font-size:20px;font-weight:900;margin-bottom:2px}
+.vc-cr .commission .sub{font-size:13.5px;font-weight:300;color:var(--vc-charcoal);margin-bottom:18px}
+.vc-cr .creators{display:flex;gap:14px}
+.vc-cr .creator{flex:1;text-align:center}
+.vc-cr .creator .circle{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:200;font-family:var(--serif);color:#fff}
+.vc-cr .c-mayor .circle{background:var(--vc-magenta)} .vc-cr .c-council .circle{background:var(--vc-indigo)} .vc-cr .c-voter .circle{background:var(--vc-cerulean)}
+.vc-cr .creator h4{font-size:14px;font-weight:800;margin-bottom:4px}
+.vc-cr .creator p{font-size:12px;font-weight:300;color:#3a3a3e;line-height:1.4}
+.vc-cr .commission .after{margin-top:18px;padding-top:14px;border-top:1px solid var(--vc-cloud);font-size:13px;font-weight:300;color:#2a2a2e;line-height:1.5}
+.vc-cr .commission .after .ts{font-family:var(--serif);font-weight:200;font-style:italic;color:var(--vc-charcoal)}
+
+.vc-cr .catch{width:100%;background:var(--vc-orange);color:var(--vc-black);padding:22px 24px;margin-top:8px}
+.vc-cr .catch .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.vc-cr .catch h2{font-size:21px;font-weight:900;margin:5px 0 8px}
+.vc-cr .catch p{font-size:15px;font-weight:300;line-height:1.5;max-width:60ch}
+
+.vc-cr .foot{margin-top:30px}
+.vc-cr .src{font-size:11.5px;font-weight:300;color:var(--vc-charcoal);line-height:1.5}
+.vc-cr .src a{color:var(--vc-charcoal);text-decoration:underline}
+@media(max-width:620px){
+  .vc-cr{padding:26px 20px} .vc-cr h1{font-size:25px}
+  .vc-cr .split,.vc-cr .creators,.vc-cr .routes{flex-direction:column}
+}
+</style>
+
+<div class="vc-cr">
+  <div class="tag">How it works</div>
+  <h1>Anyone can try to rewrite the City Charter. Only the mayor can box everyone else out.</h1>
+  <p class="dek">The City Charter is New York City's constitution. It is easier to amend than the United States or state constitutions &mdash; but the route a change must travel depends on what it touches, and one office holds a trump card.</p>
+  <div class="rule"></div>
+
+  <p class="teaser">Inside: <b>the one question</b> that decides the path &middot; <b>the three ways</b> to create a charter revision commission &middot; <b>the mayor's bumping power</b>.</p>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="cr-more"><span class="lbl">See how it works</span> <span class="arw">&#9660;</span></button>
+
+  <div class="more" id="cr-more" hidden>
+  <div class="spine">
+    <div class="node start">
+      <div class="kicker">Start here</div>
+      <div class="big">A proposed change to the City Charter</div>
+    </div>
+    <div class="arrow">&#9660;</div>
+
+    <div class="node decision">
+      <div class="q">Does the change affect the powers of an elected official?</div>
+    </div>
+    <div class="arrow">&#9660;</div>
+
+    <div class="split">
+      <div class="col">
+        <span class="branchlbl lbl-no">No</span>
+        <div class="outcome">
+          <h3>Ordinary legislation</h3>
+          <p>The Council passes it and the Mayor approves it, through the regular local lawmaking process. It takes effect with <b>no public vote</b>.</p>
+          <p class="meta">Used for minor or technical fixes &mdash; and sometimes for changes trivial enough that a commission was never needed.</p>
+        </div>
+      </div>
+      <div class="col">
+        <span class="branchlbl lbl-yes">Yes</span>
+        <div class="outcome">
+          <h3>The voters must approve it</h3>
+          <p>Changes to elected officials' powers can't take effect on a Council vote alone. They have to reach the ballot one of two ways:</p>
+          <div class="routes">
+            <div class="route"><b>Route A</b>Ordinary legislation that refers the question to voters</div>
+            <div class="route"><b>Route B</b>A charter revision commission</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow">&#9660;</div>
+
+    <div class="commission">
+      <h2>The charter revision commission</h2>
+      <div class="sub">Three actors can create one. They are not created equal.</div>
+      <div class="creators">
+        <div class="creator c-mayor">
+          <div class="circle">1</div>
+          <h4>The Mayor</h4>
+          <p>By far the most common: 12 of the 14 commissions since 1998. Handpicks 9 to 15 city residents and names the chair.</p>
+        </div>
+        <div class="creator c-council">
+          <div class="circle">2</div>
+          <h4>The City Council</h4>
+          <p>Can convene its own commission &mdash; as the Council did for ranked-choice voting in 2019.</p>
+        </div>
+        <div class="creator c-voter">
+          <div class="circle">3</div>
+          <h4>A voter initiative</h4>
+          <p>Residents can launch a commission from the ground up.</p>
+        </div>
+      </div>
+      <div class="after">
+        The commission is charged to <b>review the entire charter</b>, then sends its recommendations to the ballot, where they take effect only if voters approve.
+        <span class="ts">Proposals must be ready 60 days before Election Day; a commission has until the second general election after it is created to finish its work.</span>
+      </div>
+    </div>
+
+    <div class="arrow">&#9660;</div>
+
+    <div class="catch">
+      <div class="kicker">The catch</div>
+      <h2>The mayor's bumping power</h2>
+      <p>When a mayoral commission puts an amendment on the ballot, state law bars any other question from going to the voters at that same election. A mayor can use a commission to knock the Council's &mdash; or the voters' &mdash; proposals off the ballot entirely.</p>
+    </div>
+  </div>
+
+  <div class="more-toggle">
+    <button class="toggle toggle-close" type="button" aria-expanded="true" aria-controls="cr-more"><span class="lbl">Collapse</span> <span class="arw">&#9650;</span></button>
+  </div>
+
+  <div class="foot">
+    <div class="src">Source: Richard Briffault, "A Clutter of Commissions: Charter Revision as a Go-to Move in New York Politics," Vital City. Commission mechanics set by the New York State Municipal Home Rule Law (&sect;36). Figures reflect charter revision commissions created since 1998 (14 total, 12 by a mayor).</div>
+  </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.vc-cr').forEach(function(wrap){
+    if(wrap.dataset.vcInit) return; wrap.dataset.vcInit='1';
+    var more=wrap.querySelector('.more');
+    var teaser=wrap.querySelector('.teaser');
+    var openBtn=wrap.querySelector('.toggle:not(.toggle-close)');
+    wrap.querySelectorAll('.toggle').forEach(function(b){
+      b.addEventListener('click',function(){
+        var on=more.hidden;
+        more.hidden=!on; teaser.hidden=on; openBtn.hidden=on;
+        openBtn.setAttribute('aria-expanded', on?'true':'false');
+      });
+    });
+  });
+})();
+</script>
