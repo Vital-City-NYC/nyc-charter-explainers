@@ -14,6 +14,8 @@
   src:url('https://vitalcity-nyc.github.io/nyc-charter-explainers/fonts/GascogneTS-Light.ttf') format('truetype');
   font-weight:200;font-style:normal;font-display:swap;
 }
+body{margin:0;background:#ececec}
+body.embed{margin:0;background:transparent}
 .vc-cr{
   --vc-black:#050507; --vc-white:#fff; --vc-cloud:#dddddd;
   --vc-chartreuse:#dde44c; --vc-orange:#ff7c53; --vc-periwinkle:#9b9fbc;
@@ -22,17 +24,26 @@
   --sans:'halyard-text','Inter','Helvetica Neue',Arial,sans-serif;
   --serif:'GascogneTS','Source Serif 4',Georgia,'Times New Roman',serif;
   max-width:720px; margin:0 auto; background:var(--vc-white);
-  border:2px solid var(--vc-black); padding:42px 44px 26px;
+  border:2px solid var(--vc-black); padding:34px 36px 26px;
   font-family:var(--sans); color:var(--vc-black); line-height:1.4;
   font-weight:300; -webkit-font-smoothing:antialiased; box-sizing:border-box;
 }
+body.embed .vc-cr{border:none;max-width:none}
 .vc-cr *{box-sizing:border-box;margin:0;padding:0}
+.vc-cr [hidden]{display:none!important}
 .vc-cr .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vc-orange)}
-.vc-cr h1{font-size:32px;font-weight:900;line-height:1.11;margin:12px 0 14px;letter-spacing:-.01em}
-.vc-cr .dek{font-family:var(--serif);font-weight:200;font-size:18px;color:var(--vc-charcoal);line-height:1.5;max-width:60ch}
-.vc-cr .rule{height:3px;background:var(--vc-black);margin:22px 0 26px}
+.vc-cr h1{font-size:30px;font-weight:900;line-height:1.11;margin:12px 0 12px;letter-spacing:-.01em}
+.vc-cr .dek{font-family:var(--serif);font-weight:200;font-size:17.5px;color:var(--vc-charcoal);line-height:1.5;max-width:60ch}
+.vc-cr .rule{height:3px;background:var(--vc-black);margin:20px 0 0}
 
-.vc-cr .spine{display:flex;flex-direction:column;align-items:center}
+.vc-cr .teaser{font-size:13.5px;font-weight:300;color:var(--vc-charcoal);line-height:1.55;margin:16px 0 16px;max-width:60ch}
+.vc-cr .teaser b{font-weight:700;color:var(--vc-black)}
+.vc-cr .toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:2px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black);font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px}
+.vc-cr .toggle:hover{background:var(--vc-chartreuse-20)}
+.vc-cr .toggle .arw{color:var(--vc-orange);font-weight:900;font-size:14px;line-height:1}
+.vc-cr .more-toggle{margin-top:24px}
+
+.vc-cr .spine{display:flex;flex-direction:column;align-items:center;margin-top:26px}
 .vc-cr .arrow{color:var(--vc-charcoal);font-size:20px;line-height:1;margin:10px 0}
 .vc-cr .node{width:100%;border:2px solid var(--vc-black);padding:16px 20px;text-align:center}
 .vc-cr .node .kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vc-charcoal);margin-bottom:4px}
@@ -73,11 +84,11 @@
 .vc-cr .catch h2{font-size:21px;font-weight:900;margin:5px 0 8px}
 .vc-cr .catch p{font-size:15px;font-weight:300;line-height:1.5;max-width:60ch}
 
-.vc-cr .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;gap:24px}
+.vc-cr .foot{margin-top:30px}
 .vc-cr .src{font-size:11.5px;font-weight:300;color:var(--vc-charcoal);line-height:1.5}
 .vc-cr .src a{color:var(--vc-charcoal);text-decoration:underline}
 @media(max-width:620px){
-  .vc-cr{padding:28px 20px} .vc-cr h1{font-size:26px}
+  .vc-cr{padding:26px 20px} .vc-cr h1{font-size:25px}
   .vc-cr .split,.vc-cr .creators,.vc-cr .routes{flex-direction:column}
 }
 </style>
@@ -89,6 +100,10 @@
   <p class="dek">The City Charter is New York City's constitution. It is easier to amend than the United States or state constitutions &mdash; but the route a change must travel depends on what it touches, and one office holds a trump card.</p>
   <div class="rule"></div>
 
+  <p class="teaser" data-collapsed>Inside: <b>the one question</b> that decides the path &middot; <b>the three ways</b> to create a charter revision commission &middot; <b>the mayor's bumping power</b>.</p>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="cr-more"><span class="lbl">See how it works</span> <span class="arw">&#9660;</span></button>
+
+  <div class="more" id="cr-more" hidden>
   <div class="spine">
     <div class="node start">
       <div class="kicker">Start here</div>
@@ -160,9 +175,48 @@
     </div>
   </div>
 
+  <div class="more-toggle">
+    <button class="toggle toggle-close" type="button" aria-expanded="true" aria-controls="cr-more"><span class="lbl">Collapse</span> <span class="arw">&#9650;</span></button>
+  </div>
+
   <div class="foot">
     <div class="src">Source: Richard Briffault, "A Clutter of Commissions: Charter Revision as a Go-to Move in New York Politics," Vital City. Commission mechanics set by the New York State Municipal Home Rule Law (&sect;36). Figures reflect charter revision commissions created since 1998 (14 total, 12 by a mayor).</div>
   </div>
+  </div>
 </div>
+
+<script>
+(function(){
+  var wrap=document.querySelector('.vc-cr');
+  var more=wrap.querySelector('#cr-more');
+  var teaser=wrap.querySelector('.teaser');
+  var openBtn=wrap.querySelector('.toggle:not(.toggle-close)');
+  var allBtns=wrap.querySelectorAll('.toggle');
+  var embed=new URLSearchParams(location.search).get('embed')==='1';
+
+  function postHeight(){
+    if(!embed) return;
+    var h=Math.ceil(wrap.getBoundingClientRect().height);
+    parent.postMessage({type:'vc-embed-height', id:'charter-revision', height:h}, '*');
+  }
+  function setExpanded(on){
+    more.hidden=!on;
+    teaser.hidden=on;
+    openBtn.hidden=on;
+    openBtn.setAttribute('aria-expanded', on?'true':'false');
+    postHeight();
+  }
+  allBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setExpanded(more.hidden); });
+  });
+
+  if(embed){
+    document.body.classList.add('embed');
+    window.addEventListener('load', postHeight);
+    window.addEventListener('resize', postHeight);
+    var n=0, t=setInterval(function(){ postHeight(); if(++n>12) clearInterval(t); }, 250);
+  }
+})();
+</script>
 </body>
 </html>

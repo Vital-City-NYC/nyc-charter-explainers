@@ -14,6 +14,8 @@
   src:url('https://vitalcity-nyc.github.io/nyc-charter-explainers/fonts/GascogneTS-Light.ttf') format('truetype');
   font-weight:200;font-style:normal;font-display:swap;
 }
+body{margin:0;background:#ececec}
+body.embed{margin:0;background:transparent}
 .vc-cc{
   --vc-black:#050507; --vc-white:#fff; --vc-cloud:#dddddd;
   --vc-chartreuse:#dde44c; --vc-orange:#ff7c53; --vc-periwinkle:#9b9fbc;
@@ -21,19 +23,29 @@
   --vc-chartreuse-20:#f7f8dd; --vc-cerulean-20:#d2e4f0; --vc-orange-20:#fde5dd;
   --sans:'halyard-text','Inter','Helvetica Neue',Arial,sans-serif;
   --serif:'GascogneTS','Source Serif 4',Georgia,'Times New Roman',serif;
-  /* layout */
   max-width:720px; margin:0 auto; background:var(--vc-white);
-  border:2px solid var(--vc-black); padding:42px 44px 26px;
+  border:2px solid var(--vc-black); padding:34px 36px 26px;
   font-family:var(--sans); color:var(--vc-black); line-height:1.4;
   font-weight:300; -webkit-font-smoothing:antialiased; box-sizing:border-box;
 }
+body.embed .vc-cc{border:none;max-width:none}
 .vc-cc *{box-sizing:border-box;margin:0;padding:0}
+.vc-cc [hidden]{display:none!important}
 .vc-cc .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vc-orange)}
-.vc-cc h1{font-size:31px;font-weight:900;line-height:1.13;margin:12px 0 14px;letter-spacing:-.01em}
-.vc-cc .dek{font-family:var(--serif);font-weight:200;font-size:18px;color:var(--vc-charcoal);line-height:1.5;max-width:62ch}
-.vc-cc .rule{height:3px;background:var(--vc-black);margin:22px 0 4px}
+.vc-cc h1{font-size:29px;font-weight:900;line-height:1.13;margin:12px 0 12px;letter-spacing:-.01em}
+.vc-cc .dek{font-family:var(--serif);font-weight:200;font-size:17.5px;color:var(--vc-charcoal);line-height:1.5;max-width:62ch}
+.vc-cc .rule{height:3px;background:var(--vc-black);margin:20px 0 0}
+
+/* collapsed card: teaser + expand control */
+.vc-cc .teaser{font-size:13.5px;font-weight:300;color:var(--vc-charcoal);line-height:1.55;margin:16px 0 16px;max-width:60ch}
+.vc-cc .teaser b{font-weight:700;color:var(--vc-black)}
+.vc-cc .toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:2px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black);font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px}
+.vc-cc .toggle:hover{background:var(--vc-chartreuse-20)}
+.vc-cc .toggle .arw{color:var(--vc-orange);font-weight:900;font-size:14px;line-height:1}
+.vc-cc .more-toggle{margin-top:26px}
 
 .vc-cc .panel{margin-top:30px}
+.vc-cc .panel:first-child{margin-top:26px}
 .vc-cc .panel-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--vc-cloud);padding-bottom:8px}
 .vc-cc .panel-num{font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;padding:3px 9px}
 .vc-cc .p1 .panel-num{background:var(--vc-magenta)} .vc-cc .p2 .panel-num{background:var(--vc-indigo)}
@@ -62,11 +74,11 @@
 .vc-cc .notin{font-size:14px;font-weight:300;color:#2a2a2e;line-height:1.55;background:var(--vc-orange-20);border-left:6px solid var(--vc-orange);padding:14px 18px;margin-top:12px}
 .vc-cc .notin b{font-weight:700}
 
-.vc-cc .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;gap:24px}
+.vc-cc .foot{margin-top:30px}
 .vc-cc .src{font-size:11px;font-weight:300;color:var(--vc-charcoal);line-height:1.55}
 .vc-cc .src a{color:var(--vc-charcoal);text-decoration:underline}
 @media(max-width:680px){
-  .vc-cc{padding:28px 20px} .vc-cc h1{font-size:25px}
+  .vc-cc{padding:26px 20px} .vc-cc h1{font-size:24px}
   .vc-cc .grid,.vc-cc .grid.four{grid-template-columns:repeat(2,1fr)}
   .vc-cc .panel-head{flex-wrap:wrap} .vc-cc .panel-head .what{margin-left:0;text-align:left}
 }
@@ -79,6 +91,10 @@
   <p class="dek">The Charter is New York City's constitution: a sprawling document, organized into dozens of chapters, that creates the city's elected offices, its oversight bodies and its service agencies, and sets the procedures by which all of them spend, build and legislate.</p>
   <div class="rule"></div>
 
+  <p class="teaser" data-collapsed>Inside: <b>the elected offices</b> it creates &middot; <b>the watchdogs, boards and commissions</b> it establishes &middot; <b>the service agencies</b> it structures &middot; <b>the rules and processes</b> it governs.</p>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="cc-more"><span class="lbl">Open the full breakdown</span> <span class="arw">&#9660;</span></button>
+
+  <div class="more" id="cc-more" hidden>
   <div class="panel p1">
     <div class="panel-head">
       <span class="panel-num">01</span><h2>The elected offices it creates</h2>
@@ -159,9 +175,48 @@
     <b>Often assumed to be in the Charter, but set by state law:</b> school governance and mayoral control of the schools (state Education Law &sect;2590, reauthorized periodically by Albany); the five district attorneys (county offices under the State Constitution); and the city's Board of Elections (state Election Law).
   </div>
 
+  <div class="toggle-wrap more-toggle">
+    <button class="toggle toggle-close" type="button" aria-expanded="true" aria-controls="cc-more"><span class="lbl">Collapse</span> <span class="arw">&#9650;</span></button>
+  </div>
+
   <div class="foot">
     <div class="src">Verified against the codified <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview" target="_blank" rel="noopener">New York City Charter</a> (current through May 2026): mayor as chief executive (&sect;3); council powers (&sect;28); public advocate (&sect;24); Conflicts of Interest Board (ch. 68); Civilian Complaint Review Board (ch. 18-A, &sect;440); community boards (ch. 70, &sect;2800); term limits (&sect;1138); Campaign Finance Board (&sect;1052); Landmarks Preservation Commission (ch. 74). Companion to Richard Briffault, "A Clutter of Commissions," Vital City.</div>
   </div>
+  </div>
 </div>
+
+<script>
+(function(){
+  var wrap=document.querySelector('.vc-cc');
+  var more=wrap.querySelector('#cc-more');
+  var teaser=wrap.querySelector('.teaser');
+  var openBtn=wrap.querySelector('.toggle:not(.toggle-close)');
+  var closeBtns=wrap.querySelectorAll('.toggle');
+  var embed=new URLSearchParams(location.search).get('embed')==='1';
+
+  function postHeight(){
+    if(!embed) return;
+    var h=Math.ceil(wrap.getBoundingClientRect().height);
+    parent.postMessage({type:'vc-embed-height', id:'charter-contents', height:h}, '*');
+  }
+  function setExpanded(on){
+    more.hidden=!on;
+    teaser.hidden=on;
+    openBtn.hidden=on;
+    openBtn.setAttribute('aria-expanded', on?'true':'false');
+    postHeight();
+  }
+  closeBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setExpanded(more.hidden); });
+  });
+
+  if(embed){
+    document.body.classList.add('embed');
+    window.addEventListener('load', postHeight);
+    window.addEventListener('resize', postHeight);
+    var n=0, t=setInterval(function(){ postHeight(); if(++n>12) clearInterval(t); }, 250);
+  }
+})();
+</script>
 </body>
 </html>

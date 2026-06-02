@@ -14,11 +14,45 @@ python3 -m http.server 8902 --directory /Users/joshgreenman/Experiments/nyc-char
 # then open http://localhost:8902/charter-contents.html and /charter-revision.html
 ```
 
-## Embedding in a Ghost article
+## Collapse / expand
 
-These are static, so the simplest path is to paste the whole file into a Ghost HTML card — the CSS is scoped under `.vc-cc` / `.vc-cr`, so it won't leak into the surrounding article.
+Each page opens as a **compact card** (kicker + headline + a one-line "inside" teaser + an Expand button) so it doesn't overtake an article. Clicking the button reveals the full breakdown in place; a Collapse button closes it again. In embed mode the page posts its height to the parent on every expand/collapse so the iframe resizes to fit (no inner scrollbar, no trailing whitespace).
 
-Note on fonts: the Gascogne dek is self-hosted via a relative path (`fonts/GascogneTS-Light.ttf`). That resolves on a standalone host (e.g. GitHub Pages) but not inside a pasted Ghost card, where the dek falls back to Source Serif 4 (the brand-approved serif fallback). To get true Gascogne inside Ghost, deploy to a Pages URL first and change the `@font-face src` to that absolute URL.
+## Embedding in a Ghost article (recommended: iframe)
+
+Because the cards are now interactive (height changes on expand), embed them with an iframe pointed at the live Pages URL with `?embed=1`. That strips the page's own border (the wrapper div supplies the single border) and turns on height-posting. Paste this into a Ghost HTML card:
+
+```html
+<!-- What the City Charter does -->
+<div style="margin:1.5em 0;">
+  <div style="position:relative;width:100%;border:2px solid #050507;overflow:hidden;">
+    <iframe class="vc-embed-contents"
+      src="https://vitalcity-nyc.github.io/nyc-charter-explainers/charter-contents.html?embed=1"
+      title="What the City Charter does" loading="lazy" scrolling="no"
+      style="display:block;width:100%;height:420px;border:0;background:#fff;"></iframe>
+  </div>
+  <script>
+  (function(){window.addEventListener('message',function(e){var d=e&&e.data;if(!d||d.type!=='vc-embed-height'||d.id!=='charter-contents')return;var f=document.querySelector('.vc-embed-contents');if(f&&typeof d.height==='number')f.style.height=d.height+'px';});})();
+  </script>
+</div>
+
+<!-- How the Charter gets amended -->
+<div style="margin:1.5em 0;">
+  <div style="position:relative;width:100%;border:2px solid #050507;overflow:hidden;">
+    <iframe class="vc-embed-revision"
+      src="https://vitalcity-nyc.github.io/nyc-charter-explainers/charter-revision.html?embed=1"
+      title="How the Charter gets amended" loading="lazy" scrolling="no"
+      style="display:block;width:100%;height:420px;border:0;background:#fff;"></iframe>
+  </div>
+  <script>
+  (function(){window.addEventListener('message',function(e){var d=e&&e.data;if(!d||d.type!=='vc-embed-height'||d.id!=='charter-revision')return;var f=document.querySelector('.vc-embed-revision');if(f&&typeof d.height==='number')f.style.height=d.height+'px';});})();
+  </script>
+</div>
+```
+
+The `height:420px` is just a fallback before the first height message arrives. The single black border lives on the wrapper div; `?embed=1` removes the page's own border so they don't double up.
+
+Note on fonts: the Gascogne dek is loaded from an absolute Pages URL, so it renders correctly inside the iframe (and falls back to Source Serif 4 only if that URL is ever unreachable).
 
 ## Files
 
