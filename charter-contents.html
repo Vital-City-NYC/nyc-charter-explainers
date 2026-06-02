@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What the New York City Charter does</title>
+<link rel="stylesheet" href="https://use.typekit.net/qqk2vto.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:'GascogneTS';
+  src:url('https://vitalcity-nyc.github.io/nyc-charter-explainers/fonts/GascogneTS-Light.ttf') format('truetype');
+  font-weight:200;font-style:normal;font-display:swap;
+}
+.vc-cc{
+  --vc-black:#050507; --vc-white:#fff; --vc-cloud:#dddddd;
+  --vc-chartreuse:#dde44c; --vc-orange:#ff7c53; --vc-periwinkle:#9b9fbc;
+  --vc-magenta:#e7466d; --vc-charcoal:#707175; --vc-indigo:#394882; --vc-cerulean:#217ebe;
+  --vc-chartreuse-20:#f7f8dd; --vc-cerulean-20:#d2e4f0; --vc-orange-20:#fde5dd;
+  --sans:'halyard-text','Inter','Helvetica Neue',Arial,sans-serif;
+  --serif:'GascogneTS','Source Serif 4',Georgia,'Times New Roman',serif;
+  /* layout */
+  max-width:720px; margin:0 auto; background:var(--vc-white);
+  border:2px solid var(--vc-black); padding:42px 44px 26px;
+  font-family:var(--sans); color:var(--vc-black); line-height:1.4;
+  font-weight:300; -webkit-font-smoothing:antialiased; box-sizing:border-box;
+}
+.vc-cc *{box-sizing:border-box;margin:0;padding:0}
+.vc-cc .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vc-orange)}
+.vc-cc h1{font-size:31px;font-weight:900;line-height:1.13;margin:12px 0 14px;letter-spacing:-.01em}
+.vc-cc .dek{font-family:var(--serif);font-weight:200;font-size:18px;color:var(--vc-charcoal);line-height:1.5;max-width:62ch}
+.vc-cc .rule{height:3px;background:var(--vc-black);margin:22px 0 4px}
+
+.vc-cc .panel{margin-top:30px}
+.vc-cc .panel-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--vc-cloud);padding-bottom:8px}
+.vc-cc .panel-num{font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;padding:3px 9px}
+.vc-cc .p1 .panel-num{background:var(--vc-magenta)} .vc-cc .p2 .panel-num{background:var(--vc-indigo)}
+.vc-cc .p3 .panel-num{background:var(--vc-cerulean)} .vc-cc .p4 .panel-num{background:var(--vc-orange);color:var(--vc-black)}
+.vc-cc .panel-head h2{font-size:20px;font-weight:900;line-height:1.15}
+.vc-cc .panel-head .what{font-family:var(--serif);font-weight:200;font-style:italic;color:var(--vc-charcoal);font-size:14px;margin-left:auto;text-align:right;max-width:34ch}
+
+.vc-cc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.vc-cc .grid.four{grid-template-columns:repeat(4,1fr)}
+.vc-cc .cell{border:2px solid var(--vc-black);padding:13px 13px 15px;min-height:98px;display:flex;flex-direction:column}
+.vc-cc .cell .cap{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--vc-charcoal);margin-bottom:auto}
+.vc-cc .cell .name{font-size:15.5px;font-weight:800;line-height:1.15;margin-top:12px}
+.vc-cc .cell .num{font-size:11px;font-weight:700;margin-top:4px}
+.vc-cc .p1 .cell{border-top:7px solid var(--vc-magenta)} .vc-cc .p1 .cell .num{color:var(--vc-magenta)}
+.vc-cc .p2 .cell{border-top:7px solid var(--vc-indigo)} .vc-cc .p2 .cell .num{color:var(--vc-indigo)}
+.vc-cc .p4 .cell{border-top:7px solid var(--vc-orange)} .vc-cc .p4 .cell .num{color:var(--vc-orange)}
+
+.vc-cc .agencies{border:2px solid var(--vc-black);border-top:7px solid var(--vc-cerulean);padding:18px 20px}
+.vc-cc .agencies .lead{font-size:15px;font-weight:700;margin-bottom:12px}
+.vc-cc .agencies .lead span{color:var(--vc-cerulean)}
+.vc-cc .chips{display:flex;flex-wrap:wrap;gap:8px}
+.vc-cc .chip{font-size:13px;font-weight:700;background:var(--vc-cerulean-20);color:var(--vc-black);padding:6px 11px}
+
+.vc-cc .fineprint{font-size:14.5px;font-weight:300;color:#2a2a2e;line-height:1.55;background:var(--vc-chartreuse-20);border-left:6px solid var(--vc-chartreuse);padding:16px 18px;margin-top:32px}
+.vc-cc .fineprint b{font-weight:700}
+.vc-cc .notin{font-size:14px;font-weight:300;color:#2a2a2e;line-height:1.55;background:var(--vc-orange-20);border-left:6px solid var(--vc-orange);padding:14px 18px;margin-top:12px}
+.vc-cc .notin b{font-weight:700}
+
+.vc-cc .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;gap:24px}
+.vc-cc .src{font-size:11px;font-weight:300;color:var(--vc-charcoal);line-height:1.55;max-width:80%}
+.vc-cc .src a{color:var(--vc-charcoal);text-decoration:underline}
+.vc-cc .wordmark{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--vc-black)}
+@media(max-width:680px){
+  .vc-cc{padding:28px 20px} .vc-cc h1{font-size:25px}
+  .vc-cc .grid,.vc-cc .grid.four{grid-template-columns:repeat(2,1fr)}
+  .vc-cc .panel-head{flex-wrap:wrap} .vc-cc .panel-head .what{margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="vc-cc">
+  <div class="tag">What it covers</div>
+  <h1>The City Charter builds almost the whole city government &mdash; then writes the rules it has to run on.</h1>
+  <p class="dek">The Charter is New York City's constitution: a sprawling document, organized into dozens of chapters, that creates the city's elected offices, its oversight bodies and its service agencies, and sets the procedures by which all of them spend, build and legislate.</p>
+  <div class="rule"></div>
+
+  <div class="panel p1">
+    <div class="panel-head">
+      <span class="panel-num">01</span><h2>The elected offices it creates</h2>
+      <span class="what">Citywide and boroughwide offices &mdash; and their powers</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><span class="cap">Chief executive</span><span class="name">The Mayor</span></div>
+      <div class="cell"><span class="cap">Chief fiscal officer</span><span class="name">The Comptroller</span></div>
+      <div class="cell"><span class="cap">Ombudsman &middot; first in succession</span><span class="name">The Public Advocate</span></div>
+      <div class="cell"><span class="cap">Legislature</span><span class="name">The City Council</span><span class="num">51 members</span></div>
+      <div class="cell"><span class="cap">The five boroughs</span><span class="name">Borough Presidents</span><span class="num">5 offices</span></div>
+    </div>
+  </div>
+
+  <div class="panel p2">
+    <div class="panel-head">
+      <span class="panel-num">02</span><h2>The watchdogs, boards and commissions it establishes</h2>
+      <span class="what">Oversight and review bodies, many designed to sit outside direct mayoral control</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><span class="cap">Ethics</span><span class="name">Conflicts of Interest Board</span></div>
+      <div class="cell"><span class="cap">Elections / public matching funds</span><span class="name">Campaign Finance Board</span></div>
+      <div class="cell"><span class="cap">Police oversight</span><span class="name">Civilian Complaint Review Board</span></div>
+      <div class="cell"><span class="cap">Corruption / waste</span><span class="name">Department of Investigation</span></div>
+      <div class="cell"><span class="cap">Nonpartisan fiscal analysis</span><span class="name">Independent Budget Office</span></div>
+      <div class="cell"><span class="cap">Land use</span><span class="name">City Planning Commission</span></div>
+      <div class="cell"><span class="cap">Historic preservation</span><span class="name">Landmarks Preservation Commission</span></div>
+      <div class="cell"><span class="cap">Zoning variances and appeals</span><span class="name">Board of Standards and Appeals</span></div>
+      <div class="cell"><span class="cap">Council redistricting</span><span class="name">Districting Commission</span></div>
+      <div class="cell"><span class="cap">Neighborhood-level review</span><span class="name">Community and Borough Boards</span><span class="num">59 community boards</span></div>
+    </div>
+  </div>
+
+  <div class="panel p3">
+    <div class="panel-head">
+      <span class="panel-num">03</span><h2>The service agencies it structures</h2>
+      <span class="what">The Charter creates and governs dozens of operating agencies</span>
+    </div>
+    <div class="agencies">
+      <div class="lead">Dozens of mayoral agencies are established or governed by the Charter &mdash; <span>among them:</span></div>
+      <div class="chips">
+        <span class="chip">Police (NYPD)</span>
+        <span class="chip">Fire (FDNY)</span>
+        <span class="chip">Sanitation</span>
+        <span class="chip">Health and Mental Hygiene</span>
+        <span class="chip">Parks and Recreation</span>
+        <span class="chip">Transportation</span>
+        <span class="chip">Buildings</span>
+        <span class="chip">Finance</span>
+        <span class="chip">City Planning</span>
+        <span class="chip">Law (Corporation Counsel)</span>
+        <span class="chip">Citywide Administrative Services</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel p4">
+    <div class="panel-head">
+      <span class="panel-num">04</span><h2>The rules and processes it governs</h2>
+      <span class="what">How the city spends, builds, buys and makes law</span>
+    </div>
+    <div class="grid four">
+      <div class="cell"><span class="cap">Money &middot; annual</span><span class="name">Operating (expense) budget</span></div>
+      <div class="cell"><span class="cap">Money &middot; long-term</span><span class="name">Capital budget and projects</span></div>
+      <div class="cell"><span class="cap">What gets built where</span><span class="name">Land use review (ULURP)</span></div>
+      <div class="cell"><span class="cap">How the city buys</span><span class="name">Procurement rules</span></div>
+      <div class="cell"><span class="cap">How laws get made</span><span class="name">Local legislative process</span></div>
+      <div class="cell"><span class="cap">Use of public assets</span><span class="name">Franchises and concessions</span></div>
+      <div class="cell"><span class="cap">How long officials serve</span><span class="name">Term limits</span><span class="num">2 consecutive 4-year terms</span></div>
+      <div class="cell"><span class="cap">Changing the Charter itself</span><span class="name">Referenda and amendment</span></div>
+    </div>
+  </div>
+
+  <div class="fineprint">
+    Unlike the United States or New York State constitutions, the Charter is <b>relatively easy to amend</b> &mdash; through ordinary Council legislation with the mayor's approval. The catch: state law requires <b>voter approval</b> for any change that affects the powers of these elected officials.
+  </div>
+  <div class="notin">
+    <b>Often assumed to be in the Charter, but set by state law:</b> school governance and mayoral control of the schools (state Education Law &sect;2590, reauthorized periodically by Albany); the five district attorneys (county offices under the State Constitution); and the city's Board of Elections (state Election Law).
+  </div>
+
+  <div class="foot">
+    <div class="src">Verified against the codified <a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/overview" target="_blank" rel="noopener">New York City Charter</a> (current through May 2026): mayor as chief executive (&sect;3); council powers (&sect;28); public advocate (&sect;24); Conflicts of Interest Board (ch. 68); Civilian Complaint Review Board (ch. 18-A, &sect;440); community boards (ch. 70, &sect;2800); term limits (&sect;1138); Campaign Finance Board (&sect;1052); Landmarks Preservation Commission (ch. 74). Companion to Richard Briffault, "A Clutter of Commissions," Vital City.</div>
+    <div class="wordmark">Vital City</div>
+  </div>
+</div>
+</body>
+</html>
